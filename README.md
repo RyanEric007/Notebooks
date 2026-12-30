@@ -1,13 +1,18 @@
-# Local AI notebooks
+# Local AI with LM Studio
 
-### [Chat with a local model in LM Studio](LM_Studio_Notebook.ipynb)
+[Open the Python notebook](LM_Studio_Notebook.ipynb)
 
-This Python notebook walks through a local chat session one cell at a time. It lists downloaded models, loads a model by its key, starts a chat, and defines a cleanup function.
+This five-cell walkthrough starts with the models already downloaded on your computer and ends with a local chat request and a cleanup helper.
 
-## Before you run it
+## Run the notebook
 
-1. Open LM Studio and download a model that fits your machine.
-2. Open the notebook in Jupyter or VS Code with the `lmstudio` Python package installed in your kernel.
-3. Run the first two cells and copy the key for your downloaded model into `MODEL_KEY` before running the model-loading cell.
+Open LM Studio and download a model that fits your machine. Open the notebook in Jupyter or VS Code and select a Python kernel with the `lmstudio` package installed.
 
-When you’re finished, run the cell that defines `unload_llm()` and call it to release the model.
+| Cells | What to do |
+| --- | --- |
+| 1–2 | Import the SDK and list downloaded models. If the list is empty, check LM Studio before continuing. |
+| 3 | Replace the sample `MODEL_KEY` with a key from your list and run the cell. |
+| 4 | Run the chat example. Change the prompt and rerun the cell to compare responses. |
+| 5 | Define the cleanup helper. Call `unload_llm()` in a new cell when finished. |
+
+The helper deletes the notebook's Python reference and requests garbage collection. Check LM Studio separately to see whether the model is still loaded.
